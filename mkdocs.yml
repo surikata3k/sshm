@@ -1,6 +1,6 @@
 site_name: sshm
 site_description: Manage your ~/.ssh/config hosts, SSH keys and connections from the terminal.
-site_url: https://surikata3k.github.io/sshm/
+site_url: https://surikata3k.com/sshm/
 repo_url: https://github.com/surikata3k/sshm
 repo_name: surikata3k/sshm
 edit_uri: edit/main/docs/

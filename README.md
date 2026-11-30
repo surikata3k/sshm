@@ -15,7 +15,7 @@ from the command line or from an interactive terminal UI.
 - **100 % OpenSSH compatible** – sshm just edits the standard config file and runs the
   standard `ssh` client.
 
-📖 **Documentation:** <https://surikata3k.github.io/sshm/>
+📖 **Documentation:** <https://surikata3k.com/sshm/>
 
 ## Install
 
