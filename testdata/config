@@ -1,0 +1,28 @@
+# Sample config for development: go run . --config .\testdata\config
+
+Host bastion
+    #sshm tags=infra fav
+    HostName bastion.example.com
+    User ops
+    IdentityFile ~/.ssh/id_ed25519
+
+Host web1
+    #sshm tags=prod,web
+    HostName 10.0.0.10
+    User admin
+    ProxyJump bastion
+
+Host db
+    #sshm tags=prod,db
+    HostName 10.0.0.20
+    User postgres
+    Port 2222
+    ProxyJump bastion
+
+Host pi
+    HostName raspberrypi.local
+    User pi
+
+Host *
+    ServerAliveInterval 30
+    AddKeysToAgent yes

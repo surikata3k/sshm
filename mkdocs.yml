@@ -1,0 +1,73 @@
+site_name: sshm
+site_description: Manage your ~/.ssh/config hosts, SSH keys and connections from the terminal.
+site_url: https://surikata3k.github.io/sshm/
+repo_url: https://github.com/surikata3k/sshm
+repo_name: surikata3k/sshm
+edit_uri: edit/main/docs/
+copyright: Copyright &copy; 2026 Surikata3k · MIT License
+
+theme:
+  name: material
+  icon:
+    logo: material/console-network
+  favicon: assets/favicon.svg
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: amber
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+  features:
+    - navigation.instant
+    - navigation.tabs
+    - navigation.sections
+    - navigation.top
+    - navigation.footer
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+
+extra_css:
+  - assets/extra.css
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.keys
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+
+nav:
+  - Home: index.md
+  - Install: install.md
+  - Guide:
+      - Interactive UI: guide/tui.md
+      - Command line: guide/cli.md
+      - SSH keys: guide/keys.md
+      - How sshm edits your config: guide/config.md
+  - Development: development.md
+  - Changelog: https://github.com/surikata3k/sshm/blob/main/CHANGELOG.md

@@ -1,0 +1,40 @@
+# yaml-language-server: $schema=https://goreleaser.com/static/schema.json
+version: 2
+
+project_name: sshm
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - env:
+      - CGO_ENABLED=0
+    goos: [windows]
+    goarch: [amd64, arm64]
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+      - -X github.com/surikata3k/sshm/internal/cli.Version={{ .Version }}
+      - -X github.com/surikata3k/sshm/internal/cli.Commit={{ .ShortCommit }}
+      - -X github.com/surikata3k/sshm/internal/cli.Date={{ .CommitDate }}
+    mod_timestamp: "{{ .CommitTimestamp }}"
+
+archives:
+  - formats: [zip]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - README.md
+      - LICENSE
+
+checksum:
+  name_template: checksums.txt
+
+# release-please writes the changelog and creates the GitHub release;
+# GoReleaser only attaches the binaries to it.
+changelog:
+  disable: true
+
+release:
+  mode: keep-existing
